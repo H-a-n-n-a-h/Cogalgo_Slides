@@ -8,7 +8,7 @@
 
 		<link rel="stylesheet" href="../dist/reset.css">
 		<link rel="stylesheet" href="../dist/reveal.css">
-		<link rel="stylesheet" href="../dist/theme/black.css">
+		<link rel="stylesheet" href="../dist/theme/darkmode_adjusted.css">
 
 		<!-- Theme used for syntax highlighted code -->
 		<link rel="stylesheet" href="../plugin/highlight/monokai.css">
@@ -162,7 +162,7 @@ html:fullscreen .presentation-frame {
 
 
 <section>
-  <h3 style="color:--titlecolor; text-align:center; text-transform: none">Course Structure</h3>
+  <h3 style="color:var(--titlecolor); text-align:center; text-transform: none">Course Structure</h3>
   <svg id="tree1" width="700" height="600"></svg>
 
   <script src="https://d3js.org/d3.v7.min.js"></script>
@@ -217,7 +217,7 @@ html:fullscreen .presentation-frame {
         .enter()
         .append("path")
         .attr("d", d3.linkVertical().x(d => d.x).y(d => d.y))
-        .attr("stroke", d => isHighlighted(d) ? "#009f9f" : "#9f9f9f")
+        .attr("stroke", d => isHighlighted(d) ? "var(--accentgreen)" : "var(--titlecolor)")
         .attr("stroke-width", d => isHighlighted(d) ? 3 : 2)
         .attr("fill", "none");
 
@@ -229,7 +229,7 @@ html:fullscreen .presentation-frame {
         .attr("cx", d => d.x)
         .attr("cy", d => d.y)
         .attr("r", 6)
-        .attr("fill", d => (highlight && highlightNames.has(d.data.name)) ? "#009f9f" : "#9f9f9f");
+        .attr("fill", d => (highlight && highlightNames.has(d.data.name)) ? "var(--accentgreen)" : "var(--qcolor)");
 
       // Draw labels
       svg.selectAll("text")
@@ -239,7 +239,7 @@ html:fullscreen .presentation-frame {
         .attr("x", d => d.children ? d.x - 10 : d.x)
         .attr("y", d => d.children ? d.y + 5 : d.y + 20)
         .attr("text-anchor", d => d.children ? "end" : "middle")
-        .attr("fill", d => (highlight && highlightNames.has(d.data.name)) ? "#001111" : "#9F9F9F")
+        .attr("fill", d => (highlight && highlightNames.has(d.data.name)) ? "var(--accentgreen)" : "var(--tcolor)")
         .style("font-size", "16px")
         .text(d => d.data.name);
     }
@@ -249,7 +249,7 @@ html:fullscreen .presentation-frame {
 </section>
 
 <section>
-  <h3 style="color:--titlecolor; text-align:center; text-transform: none">Today</h3>
+  <h3 style="color:var(--titlecolor); text-align:center; text-transform: none">Today</h3>
   <svg id="tree2" width="700" height="600"></svg>
                 <!-- Question highlighted -->
   
@@ -261,14 +261,14 @@ html:fullscreen .presentation-frame {
 <style>
 .global-ring {
   padding: 40px;                 /* controls thickness of ring */
-  border: 4px solid var(--titltecolor);     /* ring color */
+  border: 4px solid var(--titlecolor);     /* ring color */
   border-radius: 50%;            /* circular/oval feel */
   display: inline-block;
 }
 </style>
 
 <section>
-    <p style="color:#005736; font-weight:bold;  font-size:0.6em;">
+    <p style="color:var(--accentgreen); font-weight:bold;  font-size:0.6em;">
      Kernels and Model Evaluation
     </p>
     
@@ -623,13 +623,13 @@ This matrix is symmetric positive semidefinite.
 
     <path id="kt-arrow"
           d="M 180 80 C 250 20, 450 20, 520 80"
-          stroke="#00FF9C" stroke-width="3"
+          stroke="var(--accentgreen)" stroke-width="3"
           fill="none" marker-end="url(#arrowhead)" opacity="0"/>
     <animate xlink:href="#kt-arrow" attributeName="opacity"
              from="0" to="1" dur="0.8s" begin="1.6s" fill="freeze" />
 
     <text id="kt-text" x="350" y="25" font-size="20"
-          fill="#00FF9C" opacity="0">
+          fill="var(--accentgreen)" opacity="0">
       Kernel Trick
 
       if $\bx$ enters only in scalar products, then we can replace each scalar product with $k(\bx_i,\bx_j)$.
@@ -639,13 +639,13 @@ This matrix is symmetric positive semidefinite.
 
     <path id="merc-arrow"
           d="M 520 180 C 450 230, 250 230, 170 180"
-          stroke="#FFD166" stroke-width="3"
+          stroke="var(--qcolor)" stroke-width="3"
           fill="none" marker-end="url(#arrowhead)" opacity="0"/>
     <animate xlink:href="#merc-arrow" attributeName="opacity"
              from="0" to="1" dur="0.8s" begin="3.6s" fill="freeze" />
 
     <text id="merc-text" x="310" y="235" font-size="20"
-          fill="#FFD166" opacity="0">
+          fill="var(--qcolor)" opacity="0">
       Mercer's Theorem
 
       If $k$ is a valid kernel function one can construct a
@@ -660,7 +660,7 @@ This matrix is symmetric positive semidefinite.
       <marker id="arrowhead"
               markerWidth="10" markerHeight="7"
               refX="9" refY="3.5" orient="auto">
-        <polygon points="0 0, 10 3.5, 0 7" fill="#EAEAEA"/>
+        <polygon points="0 0, 10 3.5, 0 7" fill="var(--tcolor)"/>
       </marker>
     </defs>
 
@@ -750,7 +750,7 @@ This matrix is symmetric positive semidefinite.
 
 <!--
 <section>
-    <p style="color:#00FF9C; font-weight:bold;  font-size:0.6em;">
+    <p style="color:var(--accentgreen); font-weight:bold;  font-size:0.6em;">
      Kernels and Model Evaluation
     </p>
     
@@ -777,7 +777,7 @@ This matrix is symmetric positive semidefinite.
       .enter()
       .append("path")
       .attr("d", d3.linkVertical().x(d => d.x).y(d => d.y))
-      .attr("stroke", "#A8E6CF")
+      .attr("stroke", "var(--titlecolor)")
       .attr("stroke-width", 2)
       .attr("fill", "none");
 
@@ -789,7 +789,7 @@ This matrix is symmetric positive semidefinite.
       .attr("cx", d => d.x)
       .attr("cy", d => d.y)
       .attr("r", 5)
-      .attr("fill", "#FFD166");
+      .attr("fill", "var(--qcolor)");
 
     // labels
     svg.selectAll("text")
@@ -799,7 +799,7 @@ This matrix is symmetric positive semidefinite.
       .attr("x", d => d.x)
       .attr("y", d => d.children ? d.y - 10 : d.y + 15)
       .attr("text-anchor", "middle")
-      .attr("fill", "#EAEAEA")
+      .attr("fill", "var(--tcolor)")
       .style("font-size", "10px")
       .text(d => d.data.name);
   }
@@ -854,7 +854,7 @@ This matrix is symmetric positive semidefinite.
     $\mathbf{w} = \sum_{i=1}^N \alpha_i \varphi(\mathbf{x}_i) = \varphi(X)^\top \boldsymbol{\alpha}$
   </p>
 
-  <p class="fragment" style="color:#FFFFFF; font-size:0.8em;">
+  <p class="fragment" style="color:var(--color1); font-size:0.8em;">
     Substituting this into the error function rewrites it entirely in terms of inner products of features.
   </p>
 </section>
@@ -887,40 +887,40 @@ This matrix is symmetric positive semidefinite.
 <section>
   <h3 style="color:var(--titlecolor); text-align:center; text-transform: none;">Ridge vs Kernel Ridge Regression</h3>
 
-  <table style="width:90%; margin:20px auto; border-collapse: collapse; color:var(--tcolor); font-size:0.6em;">
+  <table class="comparison-table">
     <thead>
-      <tr style="background-color:#ffffff;">
-        <th style="padding:10px; border:1px solid #000000;"></th>
-        <th style="padding:10px; border:1px solid #000000;">Ridge Regression (RR)</th>
-        <th style="padding:10px; border:1px solid #000000;">Kernel Ridge Regression (KRR)</th>
+      <tr>
+        <th></th>
+        <th>Ridge Regression (RR)</th>
+        <th>Kernel Ridge Regression (KRR)</th>
       </tr>
     </thead>
     <tbody>
-      <tr style="background-color:#ffffff;">
-        <td style="padding:10px; border:1px solid #000000;">Parameter Calculation</td>
-        <td style="padding:10px; border:1px solid #000000; text-align:left;">
+      <tr>
+        <td>Parameter Calculation</td>
+        <td>
           \(\mathbf{w} = (\varphi(X)^\top \varphi(X) + \lambda I)^{-1} \varphi(X)^\top \mathbf{y}\)
         </td>
-        <td style="padding:10px; border:1px solid #000000; text-align:left;">
+        <td>
           \(\mathbf{\alpha} = (K + \lambda I)^{-1} \mathbf{y}\)
         </td>
       </tr>
-      <tr style="background-color:#ffffff;">
-        <td style="padding:10px; border:1px solid #000000;">Prediction</td>
-        <td style="padding:10px; border:1px solid #000000; text-align:left;">
+      <tr>
+        <td>Prediction</td>
+        <td>
           \( f(\mathbf{x}_{new}) =  \mathbf{w}^\top \varphi(\mathbf{x}_{new}) \)
         </td>
-        <td style="padding:10px; border:1px solid #000000; text-align:left;">
+        <td>
           \( f(\mathbf{x}_{new}) =  \sum_{i=1}^n \alpha_i k(\mathbf{x}_i, \mathbf{x}_{new}) \)
         </td>
       </tr>
-      <tr style="background-color:#ffffff;">
-        <td style="padding:10px; border:1px solid #000000;">Error Function</td>
-        <td style="padding:10px; border:1px solid #000000; text-align:left;">
+      <tr>
+        <td>Error Function</td>
+        <td>
                   \( \|\mathbf{y} - \mathbf{w}^\top \varphi(X)\|^2 
         + \underbrace{\lambda \|\mathbf{w}\|^2}_{\text{regularization}} \)
         </td>
-        <td style="padding:10px; border:1px solid #000000; text-align:left;">
+        <td>
           \( \|\mathbf{y} - \mathbf{w}^\top \varphi(X)\|^2 
         + \underbrace{\lambda \|\mathbf{w}\|^2}_{\text{regularization}} \)
         </td>
@@ -954,9 +954,9 @@ This matrix is symmetric positive semidefinite.
   <style>
     .num-input {
       width: 5em;
-      background: #111;
-      color: #EAEAEA;
-      border: 1px solid #444;
+      background: var(--inputbg);
+      color: var(--tcolor);
+      border: 1px solid var(--inputborder);
       border-radius: 6px;
       text-align: center;
       font-size: 1em;
@@ -965,7 +965,7 @@ This matrix is symmetric positive semidefinite.
     }
     .num-input:focus {
       outline: none;
-      border-color: #A8E6CF;
+      border-color: var(--titlecolor);
     }
   </style>
 
@@ -1032,6 +1032,9 @@ This matrix is symmetric positive semidefinite.
       return s;
     }
 
+    const cssVar = name =>
+      getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+
     /* ----- Plotting ----- */
     function drawPlot() {
       const sigma = parseFloat(document.getElementById("sigma").value);
@@ -1058,7 +1061,7 @@ This matrix is symmetric positive semidefinite.
         x: X,
         y: Y,
         mode: "markers",
-        marker: { size: 7, color: "#9bd7ff" },   // light blue
+        marker: { size: 7, color: cssVar("--plotline") },
         name: "Data"
       };
 
@@ -1066,7 +1069,7 @@ This matrix is symmetric positive semidefinite.
         x: X_lin,
         y: Y_true,
         mode: "lines",
-        line: { width: 6, color: "#9bd7ff" },    // light blue
+        line: { width: 6, color: cssVar("--plotline") },
         name: "True sin(·)",
       };
 
@@ -1079,13 +1082,13 @@ This matrix is symmetric positive semidefinite.
       };
 
       const layout = {
-        paper_bgcolor: "#000",
-        plot_bgcolor: "#000",
-        font: { color: "#EAEAEA" },
+        paper_bgcolor: cssVar("--plotbg"),
+        plot_bgcolor: cssVar("--plotbg"),
+        font: { color: cssVar("--tcolor") },
         width: 900,
         height: 550,
-        xaxis: { gridcolor: "#333" },
-        yaxis: { gridcolor: "#333" },
+        xaxis: { gridcolor: cssVar("--plotgrid") },
+        yaxis: { gridcolor: cssVar("--plotgrid") },
         title: `σ = ${sigma}, λ = ${lambda}`
       };
 
