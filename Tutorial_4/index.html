@@ -111,6 +111,42 @@ html:fullscreen .presentation-frame {
   border-radius: 0;
   box-shadow: none;
 }
+
+.compact-goal {
+  width: 100%;
+  margin: 0.2em auto 0;
+  table-layout: fixed;
+  border-collapse: collapse;
+  border: none;
+  font-size: 0.62em;
+  line-height: 1.25;
+}
+
+.compact-goal td {
+  padding: 0.12em 0.25em;
+  border: none;
+  vertical-align: middle;
+}
+
+.comparison-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: 0.58em;
+  line-height: 1.25;
+}
+
+.comparison-table th,
+.comparison-table td {
+  padding: 0.28em 0.35em;
+  overflow-wrap: anywhere;
+  vertical-align: middle;
+}
+
+.comparison-table th:first-child,
+.comparison-table td:first-child {
+  width: 13%;
+}
 </style>
 
 </head>
@@ -335,8 +371,7 @@ html:fullscreen .presentation-frame {
 
   <div style="text-align:center; width:100%; height:100%;">
     <img 
-      src="../img/2NCC_LDA_differences.png" 
-      alt="Perceptron Learning Animation"
+      src="../img/ncc_perceptron_lda.png" 
       style="
         max-width: 100%; 
         max-height: 80vh; 
@@ -435,7 +470,7 @@ html:fullscreen .presentation-frame {
 
   <div style="display:flex; justify-content:center; align-items:center; gap:20px; margin-top:10px;">
     <img src="../img/non_linear_2D.png" width="500">
-    <img src="../img/2non_linear_2D_mapped_perceptron.gif" width="700">
+    <img src="../img/2non_linear_2D_mapped_perceptron_dark.gif" width="700">
   </div>
 
   <p style="color:var(--pcolor); font-size:0.5em; text-align:center; margin-top:5px;">
@@ -846,8 +881,8 @@ This matrix is symmetric positive semidefinite.
   </h3>
 
   <p class="fragment" style="font-size:0.8em; margin-top:5px;">
-    In high-dimensional or infinite-dimensional feature spaces, computing $\varphi(\mathbf{x}_i)$ explicitly is impractical.  
-    However, optimal $\mathbf{w}$ lies in the span of the training features i.e.
+    $\varphi$ In high-dimensional or infinite-dimensional feature spaces
+    $\mathbf{w}$ lies in the span of the training features:
   </p>
 
   <p class="fragment" style="color:var(--qcolor); font-weight:bold; font-size:0.8em;">
@@ -855,10 +890,46 @@ This matrix is symmetric positive semidefinite.
   </p>
 
   <p class="fragment" style="color:var(--color1); font-size:0.8em;">
-    Substituting this into the error function rewrites it entirely in terms of inner products of features.
+    Substituting 
   </p>
 </section>
 
+
+<section>
+    <h3 style="color:#A8E6CF; text-align:left; text-transform: none;font-size:1.2em">Ridge Regression goal (LSQ + regularization)</h3>
+
+  <table style="width: 100%; border-collapse: collapse; border: none;">
+    <tr class="fragment">
+      <td style="vertical-align: top; width: 20%; border: none;"><b>$\displaystyle 
+        \mathcal{E}_{rr}(\mathbf{w})
+        $</b></td>
+      <td style="vertical-align: top; text-align: left; border: none;">
+        $= \mathcal{E}_{LSQ}(\mathbf{w}) +  \underbrace{\lambda \|\mathbf{w}\|^2}_{\text{regularization}}$
+      </td>
+    </tr>
+    <tr class="fragment">
+      <td style="border: none;"></td>
+      <td style="text-align: left; border: none;">
+        $\displaystyle = \|\mathbf{y} - \mathbf{w}^\top \varphi(X)\|^2  +  \underbrace{\lambda \|\mathbf{w}\|^2}_{\text{regularization}}$
+      </td>
+    </tr>
+    <tr class="fragment">
+      <td style="border: none;"></td>
+      <td style="text-align: left; border: none;">
+        $\displaystyle = \left(\sum_{i=1}^N (y_i - \mathbf{w}^\top \varphi(\mathbf{x}_i))^2\right) 
+        + \underbrace{\lambda (\mathbf{w}^\top \mathbf{w})}_{\text{regularization}}$
+      </td>
+    </tr>
+  </table>
+
+      <p style="color:#8A8A8A; font-size:0.7em; margin-top:5px;">
+		We can substitute $\mathbf{w}$ with $\sum_{i=1}^N \alpha_i \varphi(\mathbf{x}_i)$
+	  </p>
+      </p>
+    <p class="fragment" style="color:#FFD166; font-weight:bold; margin-top:20px;font-size:0.7em;">
+    $= \left( \sum_{i=1}^N (y_i - {\sum_{j=1}^N \alpha_j \varphi}(\mathbf{x}_j)^\top \varphi(\mathbf{x}_i) )^2 \right) + \lambda (\sum_{i=1}^N \alpha_i \varphi(\mathbf{x}_i)^\top\sum_{i=1}^N \alpha_i \varphi(\mathbf{x}_i) )$
+    </p>
+</section>
 <!-- Dual representation and kernel trick -->
 <section>
   <h3 style="color:var(--titlecolor); text-align:left; text-transform:none; font-size:1.2em;">
@@ -869,7 +940,7 @@ This matrix is symmetric positive semidefinite.
     <tr class="fragment">
       <td style="vertical-align: top; width:20%; border:none;"><b>$\displaystyle \mathcal{E}_{rr}(\boldsymbol{\alpha})$</b></td>
       <td style="vertical-align: top; text-align:left; border:none;">
-        $= \sum_{i=1}^N \Big(y_i - \sum_{j=1}^N \alpha_j \varphi(\mathbf{x}_j)^\top \varphi(\mathbf{x}_i) \Big)^2 + \lambda \boldsymbol{\alpha}^\top K \boldsymbol{\alpha}$
+        $= \sum_{i=1}^N \Big(y_i - \sum_{j=1}^N \alpha_j k(\mathbf{x}_i, \mathbf{x}_j) \Big)^2 + \lambda \boldsymbol{\alpha}^\top K \boldsymbol{\alpha}$
       </td>
     </tr>
   </table>
@@ -885,7 +956,9 @@ This matrix is symmetric positive semidefinite.
 
 <!-- Comparison of RR and KRR -->
 <section>
-  <h3 style="color:var(--titlecolor); text-align:center; text-transform: none;">Ridge vs Kernel Ridge Regression</h3>
+  <h3 style="color:var(--titlecolor); text-align:center; text-transform:none; font-size:1em; margin-bottom:0.35em;">
+    Ridge vs Kernel Ridge Regression
+  </h3>
 
   <table class="comparison-table">
     <thead>
@@ -921,16 +994,18 @@ This matrix is symmetric positive semidefinite.
         + \underbrace{\lambda \|\mathbf{w}\|^2}_{\text{regularization}} \)
         </td>
         <td>
-          \( \|\mathbf{y} - \mathbf{w}^\top \varphi(X)\|^2 
-        + \underbrace{\lambda \|\mathbf{w}\|^2}_{\text{regularization}} \)
+          \(  \sum_{i=1}^N \Big(y_i - \sum_{j=1}^N \alpha_j k(\mathbf{x}_i, \mathbf{x}_j) \Big)^2 
+          + \lambda\alpha^\top K \alpha \)
         </td>
       </tr>
     </tbody>
   </table>
-         <p class="fragment" style="color:var(--qcolor); font-weight:bold; margin-top:20px;font-size:0.7em;">
-      RR needs to compute inverse of $\mathbb{R}^p \times \mathbb{R}^p$ matrix and KRR of $\mathbb{R}^n \times \mathbb{R}^n$. What are $p$ and $n$?
-       <p class="fragment" style="color:var(--qcolor); font-weight:bold; margin-top:20px;font-size:0.7em;">
-      If you can compute $\varphi$ then the result of RR and KRR is the same!
+  <p class="fragment" style="color:var(--qcolor); font-weight:bold; margin:0.55em 0 0.15em; font-size:0.58em;">
+    RR inverts a $\mathbb{R}^{p \times p}$ matrix; KRR inverts a $\mathbb{R}^{n \times n}$ matrix. What are $p$ and $n$?
+  </p>
+  <p class="fragment" style="color:var(--qcolor); font-weight:bold; margin:0.15em 0 0; font-size:0.58em;">
+    If $\varphi$ can be computed, RR and KRR give the same result.
+  </p>
 </section>
 
 <!-- Interactive example -->
